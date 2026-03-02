@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "era5-pipeline"
+version = "0.1.0"
+description = "ERA5 pressure-level downscaling (TopoSCALE) for glacier albedo analysis"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Thierry Dupont" }]
+dependencies = [
+    "cdsapi>=0.7",
+    "xarray>=2024.1",
+    "netCDF4>=1.6",
+    "duckdb>=1.0",
+    "pandas>=2.0",
+    "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+gee = ["earthengine-api>=0.1.400"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+era5-download = "era5_pipeline.download:main"
+era5-interpolate = "era5_pipeline.toposcale:main"
+era5-partition = "era5_pipeline.partition:main"
+era5-ingest = "era5_pipeline.ingest:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["era5_pipeline"]
